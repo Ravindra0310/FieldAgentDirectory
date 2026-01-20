@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/directoryFragment">
+
+    <fragment
+        android:id="@+id/directoryFragment"
+        android:name="com.example.fieldagentdirectory.ui.directory.DirectoryFragment"
+        android:label="Field Agents"
+        tools:layout="@layout/fragment_directory">
+        <action
+            android:id="@+id/action_directory_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.fieldagentdirectory.ui.profile.ProfileFragment"
+        android:label="Agent Profile"
+        tools:layout="@layout/fragment_profile">
+
+        <argument
+            android:name="agentId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_profile_to_settings"
+            app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.fieldagentdirectory.ui.settings.SettingsFragment"
+        android:label="Settings" />
+</navigation>
